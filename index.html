@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonders of World</title>
+
+<style>
+body {
+  font-family: Arial, sans-serigit push -u origin mainf;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+/* HEADER */
+header {
+  color: #020423;
+  text-align: center;
+  padding: 60px 20px;
+  background: url(headerpic.jpg) no-repeat center/cover;
+}
+
+/* NAV */
+nav {
+  background: #2a3740;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  flex: 1;
+}
+
+nav ul li a {
+  display: block;
+  padding: 15px;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+}
+
+nav ul li a:hover {
+  background: #0c3f3f;
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  display: none;
+  font-size: 30px;
+  color: white;
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-toggle.active {
+  transform: rotate(180deg);
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 998;
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* SIDE NAV */
+.side-nav {
+  position: fixed;
+  left: -260px;
+  top: 0;
+  width: 260px;
+  height: 100%;
+  background: #111;
+  padding-top: 60px;
+  transition: 0.4s ease;
+  z-index: 999;
+}
+
+.side-nav.open {
+  left: 0;
+}
+
+.side-nav a {
+  display: block;
+  color: white;
+  padding: 15px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.side-nav a:hover {
+  background: #444;
+  padding-left: 25px;
+}
+
+/* SECTIONS */
+section {
+  padding: 20px;
+}
+
+/* WONDERS */
+section#wonders img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* GALLERY */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.catalog-item {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.catalog-item:hover {
+  transform: scale(1.05);
+}
+
+.catalog-item img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.catalog-item p {
+  margin: 0;
+  padding: 8px;
+  font-weight: bold;
+}
+
+/* FORM */
+form {
+  max-width: 400px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+}
+
+button {
+  padding: 10px;
+  background: #333;
+  color: white;
+  border: none;
+}
+
+/* FOOTER */
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<header>
+  <h1><i>Wonders of the World</i></h1>
+  <p>Explore The Beauty of Historic Monuments</p>
+</header>
+
+<!-- SIDE NAV -->
+<div class="side-nav" id="sideNav">
+  <a href="#home">Home</a>
+  <a href="#wonders">Wonders</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#feedback">Feedback</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <span class="menu-toggle" id="menuIcon" onclick="toggleMenu()">☰</span>
+  <ul id="navList">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#wonders">Wonders</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <h2>Welcome</h2>
+  <p>This website provides information about the Seven Wonders of the World.</p>
+</section>
+
+<!-- WONDERS -->
+<section id="wonders">
+  <h2>Seven Wonders</h2>
+
+  <h3>Taj Mahal</h3>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Taj-Mahal.jpg">
+  <p>The Taj Mahal is located in India and symbolizes eternal love.</p>
+
+  <h3>Great Wall of China</h3>
+  <img src="chinawall.jpg">
+  <p>The Great Wall is a historic fortification built to protect China.</p>
+
+  <h3>Machu Picchu</h3>
+  <img src="MachuPicchu.jpg">
+  <p>An ancient Incan city located in Peru.</p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>Gallery</h2>
+
+  <div class="catalog">
+
+    <div class="catalog-item">
+      <img src="Niagarafalls.jpg">
+      <p>Niagara Falls</p>
+    </div>
+
+    <div class="catalog-item">
+      <img src="Machu.jpg">
+      <p>Machu Picchu</p>
+    </div>
+
+    <div class="catalog-item">
+      <img src="Greatwallofchina.jpg">
+      <p>Great Wall of China</p>
+    </div>
+
+    <div class="catalog-item">
+      <img src="mazarequaid.jpg">
+      <p>Mazar-e-Quaid</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <h2>Feedback</h2>
+  <form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Feedback" required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+  <p id="msg"></p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: info@wow.com</p>
+</section>
+
+<footer>
+  <p>&copy; 2026 Wonders of World</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  let sideNav = document.getElementById("sideNav");
+  let overlay = document.getElementById("overlay");
+  let icon = document.getElementById("menuIcon");
+
+  sideNav.classList.toggle("open");
+  overlay.classList.toggle("show");
+  icon.classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("sideNav").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+  document.getElementById("menuIcon").classList.remove("active");
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById("msg").innerHTML = "Thank you for your feedback!";
+}
+</script>
+
+</body>
+</html>
